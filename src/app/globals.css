@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 60 56% 91%; /* #F5F5DC - Beige */
+    --foreground: 222 84% 5%; /* Dark Blue for high contrast text */
+
+    --card: 60 56% 94%; /* Slightly lighter beige for cards */
+    --card-foreground: 222 84% 5%;
+
+    --popover: 60 56% 94%;
+    --popover-foreground: 222 84% 5%;
+
+    --primary: 93 22% 42%; /* #677D57 - Darker Olive Green */
+    --primary-foreground: 60 50% 98%; /* Off-white */
+
+    --secondary: 93 14% 69%; /* #A8B999 - Soft Olive Green */
+    --secondary-foreground: 93 22% 12%; /* Dark olive text */
+
+    --muted: 60 30% 88%;
+    --muted-foreground: 222 20% 40%;
+
+    --accent: 180 100% 25%; /* #008080 - Teal */
+    --accent-foreground: 180 100% 95%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 60 20% 80%;
+    --input: 60 20% 83%;
+    --ring: 93 22% 42%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222 84% 5%;
+    --foreground: 60 56% 91%;
+    --card: 222 84% 7%;
+    --card-foreground: 60 56% 91%;
+    --popover: 222 84% 5%;
+    --popover-foreground: 60 56% 91%;
+    --primary: 93 14% 69%;
+    --primary-foreground: 93 22% 12%;
+    --secondary: 180 100% 25%;
+    --secondary-foreground: 180 100% 95%;
+    --muted: 222 84% 12%;
+    --muted-foreground: 60 30% 70%;
+    --accent: 60 56% 91%;
+    --accent-foreground: 222 84% 5%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 222 84% 12%;
+    --input: 222 84% 12%;
+    --ring: 93 14% 69%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

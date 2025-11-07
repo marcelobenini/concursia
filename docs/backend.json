@@ -1,0 +1,272 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Represents a user's profile information.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The user's full name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "The user's email address."
+        },
+        "role": {
+          "type": "string",
+          "description": "The user's role.",
+          "enum": ["student", "admin"]
+        },
+        "onboarding": {
+            "type": "object",
+            "description": "User's study preferences and onboarding data.",
+            "properties": {
+                 "startDate": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "The user's study start date."
+                },
+                "examDate": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "The user's target exam date."
+                },
+                "hoursPerWeek": {
+                    "type": "number",
+                    "description": "The number of hours per week the user can study."
+                },
+                "studyStyle": {
+                  "type": "string",
+                  "enum": ["video", "text", "mixed"],
+                  "description": "The user's preferred learning style."
+                },
+                 "accessibility": {
+                    "type": "object",
+                    "properties": {
+                        "tdah": { "type": "boolean" },
+                        "dyslexia": { "type": "boolean" }
+                    }
+                }
+            }
+        },
+        "planId": {
+          "type": "string",
+          "description": "The ID of the user's currently active study plan."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "email", "createdAt", "updatedAt"]
+    },
+    "Edital": {
+      "title": "Edital",
+      "description": "Stores the extracted text and structure from an exam syllabus PDF.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "description": "The ID of the user who uploaded the edital."
+        },
+        "originalName": {
+            "type": "string",
+            "description": "The original name of the uploaded PDF file."
+        },
+        "rawText": {
+            "type": "string",
+            "description": "The full text extracted from the PDF."
+        },
+        "title": {
+            "type": "string"
+        },
+        "targetDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "subjects": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {"type": "string"},
+                    "name": {"type": "string"},
+                    "weight": {"type": "number"},
+                    "topics": {
+                        "type": "array",
+                        "items": {
+                           "type": "object",
+                           "properties": {
+                             "id": { "type": "string"},
+                             "title": { "type": "string" },
+                             "content": { "type": "string"},
+                             "estimatedMinutes": {"type": "number"}
+                           }
+                        }
+                    }
+                }
+            }
+        },
+        "parsedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+            "type": "string",
+            "enum": ["pending", "parsing", "parsed", "error"]
+        }
+      },
+      "required": ["ownerUid", "originalName", "status"]
+    },
+    "StudyPlan": {
+      "title": "Study Plan",
+      "description": "Represents a generated study plan for a user.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "description": "The ID of the user who owns this plan."
+        },
+        "editalId": {
+          "type": "string",
+          "description": "The ID of the associated edital (syllabus document)."
+        },
+        "schedule": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "date": { "type": "string", "format": "date" },
+                    "dayBlocks": {
+                        "type": "array",
+                        "items": {
+                           "type": "object",
+                            "properties": {
+                                "blockId": { "type": "string" },
+                                "subjectId": { "type": "string" },
+                                "topicId": { "type": "string" },
+                                "plannedDurationMinutes": { "type": "number"},
+                                "status": { "type": "string", "enum": ["pending", "in_progress", "completed"]},
+                                "notes": { "type": "string"},
+                                "difficulty": { "type": "number" },
+                                "videoUrls": { "type": "array", "items": {"type": "string"}}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "srsQueue": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cardId": { "type": "string" },
+              "dueDate": { "type": "string", "format": "date-time"},
+              "interval": { "type": "number" },
+              "easiness": { "type": "number" }
+            }
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "editalId", "createdAt", "updatedAt", "schedule"]
+    },
+    "Topic": {
+      "title": "Topic",
+      "type": "object",
+      "properties": {
+        "subjectId": { "type": "string" },
+        "title": { "type": "string" },
+        "questionIds": { "type": "array", "items": { "type": "string"} },
+        "videoIds": { "type": "array", "items": { "type": "string"} },
+        "contentSummary": { "type": "string"}
+      },
+      "required": ["subjectId", "title"]
+    },
+    "Question": {
+      "title": "Question",
+      "type": "object",
+      "properties": {
+        "statement": {"type": "string"},
+        "options": { "type": "array", "items": {"type": "string"}},
+        "correctIndex": {"type": "number"},
+        "explanation": {"type": "string"},
+        "tags": { "type": "array", "items": {"type": "string"}}
+      },
+      "required": ["statement", "options", "correctIndex"]
+    },
+    "Video": {
+      "title": "Video",
+      "type": "object",
+      "properties": {
+        "youtubeId": {"type": "string"},
+        "title": {"type": "string"},
+        "channel": {"type": "string"},
+        "url": {"type": "string"},
+        "verified": {"type": "boolean"}
+      },
+      "required": ["youtubeId", "url"]
+    }
+  },
+  "auth": {
+    "providers": [
+      "email",
+      "google.com"
+    ]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Stores user profile information."
+    },
+    "/editais/{editalId}": {
+      "schema": {
+        "$ref": "#/entities/Edital"
+      },
+      "description": "Stores uploaded syllabus documents and their extracted content."
+    },
+    "/plans/{planId}": {
+      "schema": {
+        "$ref": "#/entities/StudyPlan"
+      },
+      "description": "Stores generated study plans for users."
+    },
+    "/topics/{topicId}": {
+      "schema": {
+        "$ref": "#/entities/Topic"
+      },
+      "description": "Stores details about a specific topic."
+    },
+    "/questions/{questionId}": {
+      "schema": {
+        "$ref": "#/entities/Question"
+      },
+      "description": "Stores individual questions for quizzes and practice."
+    },
+    "/videos/{videoId}": {
+      "schema": {
+        "$ref": "#/entities/Video"
+      },
+      "description": "Stores information about educational videos."
+    }
+  }
+}
+
+    
